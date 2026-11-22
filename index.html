@@ -120,6 +120,11 @@ main{position:relative;z-index:1}
 .ld i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#8be05a,#2fa84f);animation:load 3s ease-in-out forwards}
 @keyframes load{to{width:100%}}
 @media (prefers-reduced-motion:reduce){#splash img{animation:none}}
+/* شعار الشركة المبرمجة: صغير في أسفل منتصف شاشة التحميل (المحدِّد #splash .sp-dev يتغلّب على #splash img) */
+#splash .sp-dev{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));height:56px;width:auto;transform:translateX(-50%);opacity:0;animation:devIn .6s ease-out .5s forwards}
+@keyframes devIn{to{opacity:1}}
+@media (max-height:520px){#splash{padding-bottom:54px;gap:22px}#splash img{width:min(62vw,270px,42vh)}#splash .sp-dev{width:auto;height:42px;bottom:calc(12px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){#splash .sp-dev{animation:none;opacity:1}}
 body{align-items:center;min-height:100vh;min-height:100dvh}
 .row{justify-content:center}
 main>p{text-align:center}
@@ -194,7 +199,7 @@ main>p{margin-bottom:auto!important}
 </head>
 <body>
 <div id="home"><i class="cl" style="left:60%;top:8%;scale:.9;animation-duration:9s"></i><i class="cl" style="left:4%;top:20%;animation-duration:10s"></i><i class="cl" style="left:56%;top:80%;scale:1.1"></i><img alt=""><button id="play">هيا نلعب</button><button id="homemap">الخريطة</button><button id="homeach">الإنجازات</button></div>
-<div id="splash" aria-hidden="true"><i class="cl" style="left:6%;top:10%"></i><i class="cl" style="left:64%;top:6%;scale:.8;animation-duration:9s"></i><i class="cl" style="left:68%;top:78%;scale:1.1;animation-duration:10s"></i><img alt=""><div class="ld"><i></i></div></div>
+<div id="splash" aria-hidden="true"><i class="cl" style="left:6%;top:10%"></i><i class="cl" style="left:64%;top:6%;scale:.8;animation-duration:9s"></i><i class="cl" style="left:68%;top:78%;scale:1.1;animation-duration:10s"></i><img alt=""><div class="ld"><i></i></div><img class="sp-dev" src="img/dev-logo.png" width="40" height="56" alt="وقار"></div>
 <div class="sky" aria-hidden="true"><i class="cl" style="left:6%;top:5%"></i><i class="cl" style="left:62%;top:3%;scale:.8;animation-duration:9s"></i><i class="cl" style="left:30%;top:15%;scale:1.2;animation-duration:11s"></i><i class="cl" style="left:76%;top:20%;scale:.65;animation-duration:8s"></i><i class="cl" style="left:-4%;top:27%;scale:.7;animation-duration:10s"></i></div>
 <main>
 <div class="top"><header class="logo"><img src="img/logo.webp" alt="فكوهات" width="520" height="515"></header><div class="side">
